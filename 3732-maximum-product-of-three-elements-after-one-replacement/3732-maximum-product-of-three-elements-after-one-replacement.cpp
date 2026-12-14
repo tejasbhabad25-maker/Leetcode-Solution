@@ -2,13 +2,14 @@ class Solution {
 public:
     long long maxProduct(vector<int>& nums) {
 
-        vector<int> positive;
+        // vector<int> positive;
 
-        for (int x : nums) {
-            positive.push_back(abs(x));
-        }
+        // for (int x : nums) {
+        //     positive.push_back(abs(x));
+        // }
         int first = INT_MIN, second = INT_MIN;
-        for (int v : positive) {
+        for (int v : nums) {
+            v = abs(v);
             if (v > first) {
                 second = first;
                 first = v;
