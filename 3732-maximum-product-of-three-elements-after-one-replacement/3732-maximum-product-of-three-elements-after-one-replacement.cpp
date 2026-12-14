@@ -7,10 +7,15 @@ public:
         for (int x : nums) {
             positive.push_back(abs(x));
         }
-
-        sort(positive.begin(), positive.end());
-        int n = positive.size();
-
-        return 1LL * positive[n - 1] * positive[n - 2] * 1e5;
+        int first = INT_MIN, second = INT_MIN;
+        for (int v : positive) {
+            if (v > first) {
+                second = first;
+                first = v;
+            } else if (v > second) {
+                second = v;
+            }
+        }
+        return 1LL * first * second * 1e5;
     }
 };
