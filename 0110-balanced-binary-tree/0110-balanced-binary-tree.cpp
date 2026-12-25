@@ -16,23 +16,20 @@ public:
         if (root == nullptr) {
             return 0;
         }
+
         int a = height(root->left);
+        if (a == -1)
+            return -1;
+
         int b = height(root->right);
+        if (b == -1)
+            return -1;
+
+        if (abs(b - a) > 1)
+            return -1;
 
         return 1 + max(a, b);
     }
 
-    bool isBalanced(TreeNode* root) {
-
-        if (root == nullptr)
-            return true;
-
-        int leftH = height(root->left);
-        int rightH = height(root->right);
-
-        if (abs(leftH - rightH) > 1)
-            return false;
-
-        return isBalanced(root->left) && isBalanced(root->right);
-    }
+    bool isBalanced(TreeNode* root) { return height(root) != -1; }
 };
