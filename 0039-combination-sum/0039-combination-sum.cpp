@@ -1,23 +1,24 @@
 class Solution {
 public:
-    void solve(int idx, int sum, vector<int>& temp, vector<vector<int>>& ans,
-               vector<int> arr) {
+    void solve(vector<vector<int>>& ans, vector<int>& temp,
+               vector<int>& candidates, int target, int i, int sum) {
 
-        if (sum == 0) {
+        if (sum == target) {
             ans.push_back(temp);
             return;
         }
-        if (idx == arr.size()) {
-            // here it means sum is not equal to zero
+        if ((i == candidates.size()) || sum > target)
             return;
-        }
 
-        if (sum - (arr[idx]) >= 0) {
-            temp.push_back(arr[idx]);
-            solve(idx, sum - arr[idx], temp, ans, arr);
+        if ((sum + candidates[i]) <= target) {
+            sum += candidates[i];
+            temp.push_back(candidates[i]);
+            solve(ans, temp, candidates, target, i, sum);
+
+            sum -= candidates[i];
             temp.pop_back();
         }
-        solve(idx + 1, sum, temp, ans, arr);
+        solve(ans, temp, candidates, target, i + 1, sum);
     }
 
     vector<vector<int>> combinationSum(vector<int>& candidates, int target) {
@@ -25,7 +26,7 @@ public:
         vector<vector<int>> ans;
         vector<int> temp;
 
-        solve(0, target, temp, ans, candidates);
+        solve(ans, temp, candidates, target, 0, 0);
 
         return ans;
     }
